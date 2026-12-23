@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    
+    /* Brand Colors */
+    --color-midnight: #16151A;
+    --color-porcelain: #F6F1EA;
+    --color-mulberry: #542C3A;
+    --color-gold: #B89A62;
+    --color-mauve: #A77A83;
+    --color-taupe: #8D857D;
+  }
+
+  html {
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #F6F1EA;
+    color: #16151A;
+    overflow-x: clip;
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, .font-display, .font-serif {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  img {
+    max-width: 100%;
+  }
+}
+
+/* Custom Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F6F1EA;
+}
+::-webkit-scrollbar-thumb {
+  background: #8D857D;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #542C3A;
+}
+
+/* Clean horizontal scroll strip without clunky bars on mobile/tablet */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Luxury hairline borders and custom subtle glows */
+.border-subtle {
+  border-color: rgba(22, 21, 26, 0.12);
+}
+.border-subtle-light {
+  border-color: rgba(246, 241, 234, 0.15);
+}
+.gold-accent-hover:hover {
+  border-color: #B89A62;
+  color: #B89A62;
+}
+
+/* Smooth Image hover scaling */
+.editorial-img-container {
+  overflow: hidden;
+}
+.editorial-img-container img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+}
+.editorial-img-container:hover img {
+  transform: scale(1.04);
+}
+
+/* Responsive Motion Primitives */
+@keyframes maisonFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes maisonSlideLeft {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes maisonSlideRight {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes maisonSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: maisonFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slideLeft {
+  animation: maisonSlideLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slideRight {
+  animation: maisonSlideRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slideUp {
+  animation: maisonSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fadeIn,
+  .animate-slideLeft,
+  .animate-slideRight,
+  .animate-slideUp {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}

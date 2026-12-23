@@ -1,0 +1,6 @@
+{
+  "name": "Yasmeen Farhan Luxury Fashion",
+  "description": "A contemporary luxury fashion house storefront, catalog, editorial journal, atelier, appointment booking, custom inquiry system, customer accounts, and comprehensive admin suite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
