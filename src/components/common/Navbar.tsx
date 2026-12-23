@@ -147,24 +147,30 @@ export const Navbar: React.FC<NavbarProps> = ({ transparentHero = false }) => {
             ATELIER
           </button>
         </nav>
-
         {/* Center: Brand Identity Logo */}
         <div className="flex-1 lg:flex-none text-center min-w-0 px-1">
           <button
             id="brand-logo-btn"
             onClick={() => navigate('/')}
-            className="group inline-flex flex-col items-center focus-visible:outline-2 focus-visible:outline-[#B89A62] max-w-full"
+            className="group inline-flex items-center justify-center gap-2.5 sm:gap-3 focus-visible:outline-2 focus-visible:outline-[#B89A62] max-w-full"
           >
-            <span className="font-serif text-[15px] min-[380px]:text-lg sm:text-2xl xl:text-3xl tracking-[0.12em] min-[380px]:tracking-[0.16em] sm:tracking-[0.22em] xl:tracking-[0.25em] font-normal uppercase whitespace-nowrap truncate transition-transform group-hover:scale-[1.01]">
-              YASMEEN FARHAN
-            </span>
-            <span
-              className={`text-[7px] min-[380px]:text-[8px] sm:text-[9px] tracking-[0.24em] sm:tracking-[0.35em] uppercase font-sans transition-colors whitespace-nowrap hidden min-[340px]:block ${
-                isDarkNav ? 'text-[#F6F1EA]/75' : 'text-[#8D857D]'
-              }`}
-            >
-              CONTEMPORARY COUTURE
-            </span>
+            <img
+              src={`${import.meta.env.BASE_URL}logo.jpg`}
+              alt="Yasmeen Farhan Emblem"
+              className="h-9 w-9 sm:h-11 sm:w-11 xl:h-12 xl:w-12 rounded-full object-cover border border-[#B89A62]/60 shadow-xs shrink-0 transition-transform group-hover:scale-105"
+            />
+            <div className="flex flex-col items-start sm:items-center min-w-0">
+              <span className="font-serif text-[15px] min-[380px]:text-lg sm:text-2xl xl:text-3xl tracking-[0.12em] min-[380px]:tracking-[0.16em] sm:tracking-[0.22em] xl:tracking-[0.25em] font-normal uppercase whitespace-nowrap truncate transition-transform group-hover:scale-[1.01]">
+                YASMEEN FARHAN
+              </span>
+              <span
+                className={`text-[7px] min-[380px]:text-[8px] sm:text-[9px] tracking-[0.24em] sm:tracking-[0.35em] uppercase font-sans transition-colors whitespace-nowrap hidden min-[340px]:block ${
+                  isDarkNav ? 'text-[#F6F1EA]/75' : 'text-[#8D857D]'
+                }`}
+              >
+                CONTEMPORARY COUTURE
+              </span>
+            </div>
           </button>
         </div>
 
